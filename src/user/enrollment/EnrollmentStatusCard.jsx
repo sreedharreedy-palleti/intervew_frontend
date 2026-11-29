@@ -324,8 +324,28 @@ const EnrollmentStatusCard = ({ course }) => {
                 <Download size={13} color="#38bdf8" />
                 <span>Download Windows App (.exe)</span>
               </a>
-              <div style={{ fontSize: '0.73rem', color: '#94a3b8', textAlign: 'center', marginTop: '-2px', marginBottom: '4px', lineHeight: 1.3 }}>
-                🔒 <strong>Includes System Access:</strong> Camera, Mic & Screen Shield Permissions
+              <div
+                style={{
+                  padding: '8px 10px',
+                  background: 'rgba(56, 189, 248, 0.06)',
+                  border: '1px solid rgba(56, 189, 248, 0.2)',
+                  borderRadius: '6px',
+                  marginTop: '2px',
+                  marginBottom: '6px',
+                  fontSize: '0.74rem',
+                  lineHeight: 1.4,
+                  textAlign: 'left',
+                }}
+              >
+                <div style={{ color: '#38bdf8', fontWeight: 600, marginBottom: '3px' }}>
+                  🛡️ Windows SmartScreen Note:
+                </div>
+                <div style={{ color: '#cbd5e1' }}>
+                  If Windows shows <em>"Windows protected your PC"</em>, click <strong style={{ color: '#38bdf8' }}>More info</strong> ➔ <strong style={{ color: '#34d399' }}>Run anyway</strong>.
+                </div>
+                <div style={{ color: '#94a3b8', marginTop: '3px' }}>
+                  💡 <em>Prefer no installation?</em> Click the green button above to take your assessment directly in your web browser.
+                </div>
               </div>
             </>
           )}
