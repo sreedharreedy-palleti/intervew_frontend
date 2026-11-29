@@ -305,10 +305,10 @@ const EnrollmentStatusCard = ({ course }) => {
                 </Link>
               )}
 
-              {/* Dedicated Windows App Download Link */}
+              {/* Dedicated Windows App Download Link (ZIP archive for direct download without Chrome blocking) */}
               <a
-                href={`${API_BASE_URL}/api/v1/assignment/download/app?email=${encodeURIComponent(user?.email || '')}&token=${encodeURIComponent(course.assignment_token || '')}&name=${encodeURIComponent(user?.name || '')}&course=${encodeURIComponent(course.title || '')}`}
-                download="AIAssignmentSetup.exe"
+                href={`${API_BASE_URL}/api/v1/assignment/download/app?email=${encodeURIComponent(user?.email || '')}&token=${encodeURIComponent(course.assignment_token || '')}&name=${encodeURIComponent(user?.name || '')}&course=${encodeURIComponent(course.title || '')}&format=zip`}
+                download="AIAssignmentSetup.zip"
                 className="btn btn-secondary btn-block btn-sm"
                 style={{
                   textDecoration: 'none',
@@ -319,32 +319,49 @@ const EnrollmentStatusCard = ({ course }) => {
                   justifyContent: 'center',
                   gap: '6px',
                   background: 'rgba(56, 189, 248, 0.08)',
+                  fontWeight: 600,
                 }}
               >
                 <Download size={13} color="#38bdf8" />
-                <span>Download Windows App (.exe)</span>
+                <span>Download App Package (.zip - Direct)</span>
               </a>
+
+              {/* Direct .exe alternative link */}
+              <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', fontSize: '0.72rem', marginTop: '2px' }}>
+                <span style={{ color: '#94a3b8' }}>Or download raw file:</span>
+                <a
+                  href={`${API_BASE_URL}/api/v1/assignment/download/app?email=${encodeURIComponent(user?.email || '')}&token=${encodeURIComponent(course.assignment_token || '')}&name=${encodeURIComponent(user?.name || '')}&course=${encodeURIComponent(course.title || '')}&format=exe`}
+                  download="AIAssignmentSetup.exe"
+                  style={{ color: '#38bdf8', textDecoration: 'underline' }}
+                >
+                  AIAssignmentSetup.exe
+                </a>
+              </div>
+
               <div
                 style={{
-                  padding: '8px 10px',
+                  padding: '9px 11px',
                   background: 'rgba(56, 189, 248, 0.06)',
-                  border: '1px solid rgba(56, 189, 248, 0.2)',
+                  border: '1px solid rgba(56, 189, 248, 0.25)',
                   borderRadius: '6px',
-                  marginTop: '2px',
+                  marginTop: '4px',
                   marginBottom: '6px',
-                  fontSize: '0.74rem',
-                  lineHeight: 1.4,
+                  fontSize: '0.73rem',
+                  lineHeight: 1.45,
                   textAlign: 'left',
                 }}
               >
                 <div style={{ color: '#38bdf8', fontWeight: 600, marginBottom: '3px' }}>
-                  🛡️ Windows SmartScreen Note:
+                  💡 Direct Download & Launch Tips:
                 </div>
                 <div style={{ color: '#cbd5e1' }}>
-                  If Windows shows <em>"Windows protected your PC"</em>, click <strong style={{ color: '#38bdf8' }}>More info</strong> ➔ <strong style={{ color: '#34d399' }}>Run anyway</strong>.
+                  • <strong>Chrome shows <em>"Suspicious download blocked"</em>?</strong> Click the arrow <strong style={{ color: '#38bdf8' }}>&gt;</strong> on the download shelf ➔ click <strong style={{ color: '#34d399' }}>"Download suspicious file"</strong>.
                 </div>
-                <div style={{ color: '#94a3b8', marginTop: '3px' }}>
-                  💡 <em>Prefer no installation?</em> Click the green button above to take your assessment directly in your web browser.
+                <div style={{ color: '#cbd5e1', marginTop: '3px' }}>
+                  • <strong>Windows shows <em>"Windows protected your PC"</em>?</strong> Click <strong style={{ color: '#38bdf8' }}>"More info"</strong> ➔ click <strong style={{ color: '#34d399' }}>"Run anyway"</strong>.
+                </div>
+                <div style={{ color: '#94a3b8', marginTop: '4px', paddingTop: '4px', borderTop: '1px solid rgba(255, 255, 255, 0.07)' }}>
+                  ✨ <em>Zero download option:</em> Click the green button above to take your entire test directly in Google Chrome / Edge without installing anything.
                 </div>
               </div>
             </>
