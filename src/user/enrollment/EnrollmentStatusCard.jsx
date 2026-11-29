@@ -305,10 +305,10 @@ const EnrollmentStatusCard = ({ course }) => {
                 </Link>
               )}
 
-              {/* Dedicated Windows App Download Link (ZIP archive for direct download without Chrome blocking) */}
+              {/* Dedicated Windows App (.exe) Download Link */}
               <a
-                href={`${API_BASE_URL}/api/v1/assignment/download/app?email=${encodeURIComponent(user?.email || '')}&token=${encodeURIComponent(course.assignment_token || '')}&name=${encodeURIComponent(user?.name || '')}&course=${encodeURIComponent(course.title || '')}&format=zip`}
-                download="AIAssignmentSetup.zip"
+                href={`${API_BASE_URL}/api/v1/assignment/download/app?email=${encodeURIComponent(user?.email || '')}&token=${encodeURIComponent(course.assignment_token || '')}&name=${encodeURIComponent(user?.name || '')}&course=${encodeURIComponent(course.title || '')}&format=exe`}
+                download="AIAssignmentSetup.exe"
                 className="btn btn-secondary btn-block btn-sm"
                 style={{
                   textDecoration: 'none',
@@ -323,20 +323,8 @@ const EnrollmentStatusCard = ({ course }) => {
                 }}
               >
                 <Download size={13} color="#38bdf8" />
-                <span>Download App Package (.zip - Direct)</span>
+                <span>Download Windows App (.exe)</span>
               </a>
-
-              {/* Direct .exe alternative link */}
-              <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', fontSize: '0.72rem', marginTop: '2px' }}>
-                <span style={{ color: '#94a3b8' }}>Or download raw file:</span>
-                <a
-                  href={`${API_BASE_URL}/api/v1/assignment/download/app?email=${encodeURIComponent(user?.email || '')}&token=${encodeURIComponent(course.assignment_token || '')}&name=${encodeURIComponent(user?.name || '')}&course=${encodeURIComponent(course.title || '')}&format=exe`}
-                  download="AIAssignmentSetup.exe"
-                  style={{ color: '#38bdf8', textDecoration: 'underline' }}
-                >
-                  AIAssignmentSetup.exe
-                </a>
-              </div>
 
               <div
                 style={{
@@ -352,16 +340,16 @@ const EnrollmentStatusCard = ({ course }) => {
                 }}
               >
                 <div style={{ color: '#38bdf8', fontWeight: 600, marginBottom: '3px' }}>
-                  💡 Direct Download & Launch Tips:
+                  💡 Chrome & Windows Setup Guide:
                 </div>
                 <div style={{ color: '#cbd5e1' }}>
-                  • <strong>Chrome shows <em>"Suspicious download blocked"</em>?</strong> Click the arrow <strong style={{ color: '#38bdf8' }}>&gt;</strong> on the download shelf ➔ click <strong style={{ color: '#34d399' }}>"Download suspicious file"</strong>.
+                  1. <strong>In Chrome:</strong> If prompted <em>"This file isn't commonly downloaded"</em>, click <strong style={{ color: '#34d399' }}>"Download suspicious file"</strong>.
                 </div>
                 <div style={{ color: '#cbd5e1', marginTop: '3px' }}>
-                  • <strong>Windows shows <em>"Windows protected your PC"</em>?</strong> Click <strong style={{ color: '#38bdf8' }}>"More info"</strong> ➔ click <strong style={{ color: '#34d399' }}>"Run anyway"</strong>.
+                  2. <strong>In Windows:</strong> If prompted <em>"Windows protected your PC"</em>, click <strong style={{ color: '#38bdf8' }}>"More info"</strong> ➔ <strong style={{ color: '#34d399' }}>"Run anyway"</strong>.
                 </div>
                 <div style={{ color: '#94a3b8', marginTop: '4px', paddingTop: '4px', borderTop: '1px solid rgba(255, 255, 255, 0.07)' }}>
-                  ✨ <em>Zero download option:</em> Click the green button above to take your entire test directly in Google Chrome / Edge without installing anything.
+                  ✨ <em>No download needed?</em> Click the green button above to take your test directly in your browser.
                 </div>
               </div>
             </>
